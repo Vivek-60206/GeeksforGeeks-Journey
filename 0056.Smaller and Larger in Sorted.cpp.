@@ -1,0 +1,9 @@
+class Solution {
+  public:
+    vector<int> getMoreAndLess(vector<int> &arr, int target) {
+        int lessOrEqual = upper_bound(arr.begin(), arr.end(), target) - arr.begin();
+        int greaterOrEqual = arr.end() - lower_bound(arr.begin(), arr.end(), target);
+
+        return {lessOrEqual, greaterOrEqual};
+    }
+};
